@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grown On Mars — Functional Ritual Drinks</title>
+  <meta name="description" content="Functional Cacao, Matcha, Coffee — with Cordyceps, Lion’s Mane & Oyster Mushrooms." />
+  <style>
+    :root{
+      --bg:#faf7f0;
+      --card:#ffffffcc;
+      --ink:#1d1a16;
+      --muted:#6a6259;
+      --line:#e7dfd3;
+      --accent:#4a3a2a;
+      --accent2:#2f6b57;
+      --shadow: 0 12px 30px rgba(0,0,0,.08);
+      --radius: 18px;
+      --max: 760px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 20% -10%, #fff 0%, var(--bg) 45%, #f4efe7 100%);
+      line-height:1.35;
+    }
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ max-width:var(--max); margin:0 auto; padding:18px 14px 60px; }
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:6px 2px 14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .mark{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(145deg,#fff,#f1e8dc);
+      border:1px solid var(--line);
+      box-shadow: 0 8px 18px rgba(0,0,0,.06);
+      display:grid; place-items:center;
+      font-weight:900;
+      color:var(--accent);
+    }
+    .brandTitle{ font-size:14px; line-height:1.05; }
+    .brandLine{
+      margin-top:2px;
+      font-size:12px;
+      color:var(--muted);
+      font-weight:700;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px; border-radius:999px;
+      background:#ffffffa8; border:1px solid var(--line);
+      color:var(--muted);
+      font-size:12.5px;
+      white-space:nowrap;
+    }
+    .hero{
+      background: var(--card);
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding:18px 16px;
+    }
+    .hero h1{
+      margin:0 0 6px;
+      font-size:24px;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:14.5px;
+    }
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .tab{
+      padding:9px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-size:12.5px;
+      color:var(--muted);
+      cursor:pointer;
+      user-select:none;
+    }
+    .tab.active{
+      color:#fff;
+      border-color:transparent;
+      background: linear-gradient(135deg, #4a3a2a, #2f251c);
+    }
+    .productTitle{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin-top:10px;
+      padding-top:14px;
+      border-top:1px dashed var(--line);
+    }
+    .kicker{
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .big{
+      font-size:30px;
+      font-weight:900;
+      letter-spacing:.2px;
+      margin:0;
+    }
+    .with{
+      font-size:13.5px;
+      color:var(--muted);
+      margin:0;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px 14px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.05);
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:15px;
+      letter-spacing:.2px;
+    }
+    .muted{ color:var(--muted); font-size:13.5px; }
+    .steps{
+      display:grid;
+      gap:8px;
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+    .step{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 10px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fffdf9;
+    }
+    .num{
+      width:26px; height:26px; border-radius:10px;
+      border:1px solid var(--line);
+      display:grid; place-items:center;
+      font-weight:900;
+      color:var(--accent);
+      flex:0 0 auto;
+      background:#fff;
+    }
+    .step b{ display:block; font-size:13.5px; }
+    .step span{ display:block; font-size:12.5px; color:var(--muted); margin-top:2px; }
+    .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .chip{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-size:12.5px;
+      color:var(--muted);
+    }
+    .quote{
+      font-size:16px;
+      margin:0;
+      padding:4px 0 0;
+      font-weight:800;
+      letter-spacing:.1px;
+    }
+    .small{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:8px;
+    }
+    .btnRow{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:11px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      box-shadow: 0 8px 18px rgba(0,0,0,.05);
+      font-weight:800;
+      font-size:13px;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, #2f6b57, #214c3f);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.2);
+    }
+    .btn.secondary{
+      background: linear-gradient(135deg, #4a3a2a, #2f251c);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.2);
+    }
+    .footer{
+      margin-top:16px;
+      padding:14px 4px 0;
+      color:var(--muted);
+      font-size:12.5px;
+      text-align:center;
+    }
+    .footer strong{ color:var(--ink); }
+    .divider{ height:1px; background:var(--line); margin:10px auto; max-width:520px; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="mark">◎</div>
+        <div>
+          <div class="brandTitle">Grown On Mars</div>
+          <div class="brandLine" id="productLineName">Ritual Drinks</div>
+        </div>
+      </div>
+      <div class="pill" id="pillStatus">Water-first recipe</div>
+    </div>
+
+    <section class="hero">
+      <h1>One sachet. One cup. One reset.</h1>
+      <p class="sub">Designed to taste great with <b>hot water</b>. Even better with <b>any milk</b>.</p>
+
+      <div class="tabs" aria-label="Blend switcher">
+        <div class="tab" data-blend="cacao">Functional Cacao</div>
+        <div class="tab" data-blend="matcha">Functional Matcha</div>
+        <div class="tab" data-blend="coffee">Functional Coffee</div>
+      </div>
+
+      <div class="productTitle">
+        <div class="kicker" id="kicker">FUNCTIONAL</div>
+        <p class="big" id="blendName">Cacao</p>
+        <p class="with" id="withLine">with Cordyceps, Lion’s Mane & Oyster Mushrooms</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Prep (water-first ritual)</h2>
+          <ul class="steps">
+            <li class="step">
+              <div class="num">1</div>
+              <div>
+                <b>Pour hot water</b>
+                <span>Target: <b>160 ml</b> (cappuccino cup). Up to 200 ml if you want it lighter.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">2</div>
+              <div>
+                <b>Add one sachet</b>
+                <span>Pour slowly. Break clumps with the spoon.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">3</div>
+              <div>
+                <b>Stir 20–30 seconds</b>
+                <span>Slow circle stir = smoother drink.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">4</div>
+              <div>
+                <b>Optional upgrade</b>
+                <span>Add a splash of <b>any milk</b> for a richer, café-style cup.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="chips" id="blendChips"></div>
+          <div class="small" id="cafesNote">
+            Café serve idea: give the customer hot water (or water + milk) + spoon. They mix it themselves (ritual).
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Ingredients</h2>
+          <div class="muted" id="ingredientsBlock">Loading…</div>
+          <div class="small">
+            *General wellness language only. Not intended to diagnose, treat, cure, or prevent disease.
+          </div>
+
+          <div class="btnRow">
+            <a class="btn primary" href="#jars" id="btnJars">Order jars for home (soon)</a>
+            <a class="btn secondary" href="#cafes" id="btnCafes">Café partner info (soon)</a>
+            <a class="btn" href="#story" id="btnStory">Why this blend?</a>
+          </div>
+        </div>
+
+        <div class="card" id="story">
+          <h2>Why this blend?</h2>
+          <p class="muted" id="whyBlock">
+            We use a simple trio: Cordyceps for vitality, Lion’s Mane for focus, and Oyster for everyday nourishment.
+            Balanced, approachable, and café-friendly.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Philosophy of the day</h2>
+          <p class="quote" id="quote">“Consistency beats intensity.”</p>
+          <p class="muted" id="quoteSub">Scan tomorrow — new line, same ritual.</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="divider"></div>
+        <div><strong>Product line:</strong> <span id="lineFooter">Ritual Drinks</span> • <strong>Series:</strong> Functional</div>
+        <div style="margin-top:6px;">© <span id="year"></span> Grown On Mars • Koh Phangan • IG: @grownonmars</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ====== EDIT THESE ANYTIME ======
+    const PRODUCT_LINE = "Ritual Drinks"; // you can later have: "Ritual Drinks", "Farm Blends", "Limited Editions", etc.
+
+    const blends = {
+      cacao: {
+        kicker: "FUNCTIONAL",
+        name: "Cacao",
+        chips: ["Water-first", "Richer with milk", "160 ml café cup"],
+        ingredients: [
+          "Cacao powder",
+          "Cane sugar",
+          "Cinnamon",
+          "Turmeric",
+          "Functional mushroom blend (Cordyceps, Lion’s Mane, Oyster)"
+        ]
+      },
+      matcha: {
+        kicker: "FUNCTIONAL",
+        name: "Matcha",
+        chips: ["Clean & bright", "Water-first", "Optional milk upgrade"],
+        ingredients: [
+          "Matcha (green tea powder)",
+          "Cane sugar (optional)",
+          "Functional mushroom blend (Cordyceps, Lion’s Mane, Oyster)"
+        ]
+      },
+      coffee: {
+        kicker: "FUNCTIONAL",
+        name: "Coffee",
+        chips: ["Café-style", "Water-first", "Optional milk upgrade"],
+        ingredients: [
+          "Instant coffee (or micro-ground coffee)",
+          "Cane sugar (optional)",
+          "Functional mushroom blend (Cordyceps, Lion’s Mane, Oyster)"
+        ]
+      }
+    };
+
+    const philosophy = [
+      "Consistency beats intensity.",
+      "Slow is not weak.",
+      "Your ritual is your reset.",
+      "Breathe first. Then move.",
+      "Make it simple. Make it daily.",
+      "Less noise. More presence.",
+      "Small actions, big direction."
+    ];
+    // ===============================
+
+    function getBlendFromUrl(){
+      const params = new URLSearchParams(window.location.search);
+      const b = (params.get("blend") || "").toLowerCase().trim();
+      return blends[b] ? b : "cacao";
+    }
+
+    function setActiveTab(blendKey){
+      document.querySelectorAll(".tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.blend === blendKey);
+      });
+    }
+
+    function renderBlend(blendKey){
+      const data = blends[blendKey];
+
+      document.getElementById("productLineName").textContent = PRODUCT_LINE;
+      document.getElementById("lineFooter").textContent = PRODUCT_LINE;
+
+      document.getElementById("kicker").textContent = data.kicker;
+      document.getElementById("blendName").textContent = data.name;
+      document.getElementById("withLine").textContent = "with Cordyceps, Lion’s Mane & Oyster Mushrooms";
+      document.getElementById("pillStatus").textContent = `Blend: ${data.kicker} ${data.name} • water-first`;
+
+      // chips
+      const chips = document.getElementById("blendChips");
+      chips.innerHTML = "";
+      data.chips.forEach(c => {
+        const el = document.createElement("div");
+        el.className = "chip";
+        el.textContent = c;
+        chips.appendChild(el);
+      });
+
+      // ingredients
+      const ing = document.getElementById("ingredientsBlock");
+      ing.innerHTML = `
+        <div style="display:grid; gap:6px;">
+          <div><b>Contains:</b> Cordyceps • Lion’s Mane • Oyster Mushroom</div>
+          <div><b>Full ingredients:</b></div>
+          <div style="padding-left:14px;">
+            ${data.ingredients.map(x => "• " + x).join("<br/>")}
+          </div>
+          <div style="margin-top:6px;"><b>Storage:</b> Keep sealed, cool, dry.</div>
+        </div>
+      `;
+
+      setActiveTab(blendKey);
+
+      // Update URL without reload
+      const url = new URL(window.location.href);
+      url.searchParams.set("blend", blendKey);
+      window.history.replaceState({}, "", url);
+    }
+
+    function dailyQuote(){
+      const day = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+      const q = philosophy[day % philosophy.length];
+      document.getElementById("quote").textContent = `“${q}”`;
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const initial = getBlendFromUrl();
+    renderBlend(initial);
+    dailyQuote();
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => renderBlend(tab.dataset.blend));
+    });
+  </script>
+</body>
+</html>
